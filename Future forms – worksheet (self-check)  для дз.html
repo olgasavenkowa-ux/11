@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future forms – worksheet</title>
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--tx:#1d2b36;--mut:#5b6b78;--ac:#0b7bb5;--ok:#1b8a4b;--okbg:#e3f5ea;--bad:#c23a3a;--badbg:#fbe6e6;--bd:#d3e0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b21;--card:#1d272f;--tx:#e8eef2;--mut:#9fb0bc;--ac:#4fb3e8;--ok:#58c88a;--okbg:#17372a;--bad:#ef8a8a;--badbg:#3d2121;--bd:#33434f}}
+:root[data-theme="dark"]{--bg:#141b21;--card:#1d272f;--tx:#e8eef2;--mut:#9fb0bc;--ac:#4fb3e8;--ok:#58c88a;--okbg:#17372a;--bad:#ef8a8a;--badbg:#3d2121;--bd:#33434f}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.5rem;margin:.2em 0}
+h2{font-size:1.15rem;margin:0 0 10px}
+h2 span{background:var(--ac);color:#fff;border-radius:8px;padding:1px 9px;margin-right:6px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 16px}
+input[type=text]{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:5px 9px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:18px}
+.item{padding:10px 0;border-top:1px solid var(--bd)}
+.item:first-of-type{border-top:0}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.q{flex:1 1 360px}
+.n{font-weight:700;color:var(--ac);margin-right:6px}
+.gap{width:9.5em;text-align:center}
+.gap.ok,.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.gap.bad,.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:2px 9px;margin:0 2px;cursor:pointer;text-decoration:underline dotted}
+.opt.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
+.btn{font:inherit;font-weight:600;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:6px 16px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.mark{font-size:1.3rem;font-weight:700;min-width:1.5em}.ans{display:none;margin-top:6px;padding:7px 11px;border-radius:8px;background:var(--okbg);color:var(--tx);border-left:4px solid var(--ok);flex-basis:100%}
+.ans.show{display:block}
+.ans b{color:var(--ok)}
+.ans small{display:block;color:var(--mut)}
+@media print{.btn{display:none}}
+</style></head><body><main>
+<h1>Future forms</h1>
+<div class="top"><label>Name: <input type="text" id="nm" placeholder="Your name"></label>
+<button class="btn sec" onclick="restart()">Restart</button><b id="sc" style="margin-left:auto">Score: 0 / 16</b></div>
+
+<section class="card"><h2><span>4</span>Choose the best alternative.</h2><div id="ex4"></div></section>
+<section class="card"><h2><span>5</span>Complete the sentences with an appropriate future form of the verbs given.</h2><div id="ex5"></div></section>
+
+<script>
+const ex4=[
+["The weather forecast says it’s ","snowing|going to snow"," next week.",1,"Прогноз погоди — передбачення на основі інформації: be going to."],
+["My family and I ","are going|will go"," to London next weekend. We’ve already booked our tickets.",0,"Вже є рішення та підготовка (квитки): be going to."],
+["What are your plans? What ","do you do|are you doing"," next weekend?",1,"Домовленість / план на майбутнє: Present Continuous."],
+["I won’t start dinner until you ","arrive|will arrive","."  ,0,"Після until у підрядному реченні часу майбутнє не вживаємо: Present Simple."],
+["Don’t worry. ","I’m going to|I’ll"," answer the door.",1,"Спонтанне рішення в момент мовлення: will."],
+["I’ve already decided. Next year ","I’m working|I’m going to work"," harder.",1,"Вже прийняте рішення, намір: be going to."],
+["Next year, February ","is having|will have"," 29 days.",1,"Факт / прогноз про майбутнє, не план: will."],
+["Look at that car! It ","isn’t going to|won’t"," stop at the traffic lights.",0,"Передбачення за очевидними ознаками (бачимо зараз): be going to."]
+];
+const ex5=[
+[["I think we ",["will have","’ll have","will have"]," (have) flying cars before I ",["am","’m"]," (be) 50 years old."],"will have / am","Передбачення (I think) — will; після before — Present Simple."],
+[["B: Don’t worry. I ",["will help","’ll help"]," (help) you."],"’ll help","Спонтанна пропозиція допомогти — will."],
+[["When I ",["finish"]," (finish) school, I ",["am going to go","’m going to go","will go","’ll go"]," (go) to university in a different city."],"finish / ’m going to go","Після when — Present Simple; намір — be going to."],
+[["I ",["am seeing","’m seeing"]," (see) the dentist tomorrow. I’ve got an appointment."],"’m seeing","Домовленість (є запис) — Present Continuous."],
+[["The next train ",["leaves"]," (leave) at 11.05 according to this timetable."],"leaves","Розклад — Present Simple."],
+[["Wear your coat. It looks like it ",["is going to rain","’s going to rain"]," (rain) later."],"’s going to rain","Передбачення за ознаками (looks like) — be going to."],
+[["Next Saturday, it ",["is"]," (be) my parents’ wedding anniversary."],"is","Календарна дата / факт — Present Simple."],
+[["Annie is pregnant. She ",["is going to have","’s going to have"]," (have) twins."],"’s going to have","Передбачення за очевидною ситуацією — be going to."]
+];
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim().replace(/^i'm /,'am ').replace(/ is going to/,' is going to');
+function build(){
+ const e4=document.getElementById('ex4'),e5=document.getElementById('ex5');
+ e4.innerHTML='';e5.innerHTML='';
+ ex4.forEach((q,i)=>{
+  const [a,b]=q[1].split('|');
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<div class="row"><div class="q"><span class="n">${i+1}</span>${q[0]}<button class="opt" data-i="${i}" data-k="0">${a}</button>/<button class="opt" data-i="${i}" data-k="1">${b}</button>${q[2]}</div><span class="mark" id="m4_${i}"></span></div>`;
+  e4.appendChild(d);
+ });
+ e4.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=b.dataset.i;e4.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>x.classList.remove('sel','ok','bad'));
+  const ok=+b.dataset.k===ex4[i][3];b.classList.add('sel',ok?'ok':'bad');
+  document.getElementById('m4_'+i).textContent=ok?'✔':'✘';document.getElementById('m4_'+i).style.color=ok?'var(--ok)':'var(--bad)';score();});
+ ex5.forEach((q,i)=>{
+  const parts=q[0];let h='';
+  parts.forEach((p,j)=>{h+=typeof p==='string'?p:`<input type="text" class="gap" data-i="${i}" data-j="${j}" autocomplete="off" autocapitalize="off" spellcheck="false">`;});
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<div class="row"><div class="q"><span class="n">${i+1}</span>${h}</div><span class="mark" id="m5_${i}"></span></div>`;
+  e5.appendChild(d);
+ });
+ e5.querySelectorAll('.gap').forEach(inp=>{inp.onchange=()=>check5(+inp.dataset.i);inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};});
+ score();
+}
+const done4={},done5={};
+function check5(i){
+ const q=ex5[i];let all=true,any=false;
+ document.querySelectorAll(`.gap[data-i="${i}"]`).forEach(inp=>{
+  const acc=q[0][inp.dataset.j].map(norm);const v=norm(inp.value);
+  inp.classList.remove('ok','bad');
+  if(inp.value.trim()){any=true;const okv=acc.includes(v);inp.classList.add(okv?'ok':'bad');if(!okv)all=false;}else all=false;
+ });
+ const m=document.getElementById('m5_'+i);
+ m.textContent=any?(all?'✔':'✘'):'';m.style.color=all?'var(--ok)':'var(--bad)';
+ score();
+}
+function score(){
+ let n=document.querySelectorAll('#ex4 .opt.ok').length+[...document.querySelectorAll('#ex5 .mark')].filter(m=>m.textContent==='✔').length;
+ document.getElementById('sc').textContent='Score: '+n+' / 16';
+}
+function restart(){build();}
+build();
+</script>
+</main></body></html>
